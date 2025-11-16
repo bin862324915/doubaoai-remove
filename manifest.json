@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "去除豆包AI生图水印",
+  "version": "1.0.0",
+  "description": "在豆包生图页面中去除图片中AI生图水印。",
+  "author": "zzzwb",
+
+  "icons": {
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+
+  "action": {
+    "default_icon": {
+      "48": "icon.png",
+      "128": "icon.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "豆包去水印"
+  },
+
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "https://www.doubao.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.doubao.com/*"],
+      "js": ["injector.js"],
+      "run_at": "document_start"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "app.js",
+        "bridge.js"
+      ],
+      "matches": ["https://www.doubao.com/*"]
+    }
+  ]
+}
